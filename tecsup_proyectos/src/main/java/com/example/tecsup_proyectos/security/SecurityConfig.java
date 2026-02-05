@@ -57,12 +57,9 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
 
-                // Rutas de administración para reclutamientos - delegar la verificación
-                // al controlador (aceptamos el header legacy X-Is-Admin) para compatibilidad
                 .requestMatchers("/api/checkout/reclutamientos/**")
                     .permitAll()
 
-                // 🔥 Luego las rutas públicas
                 .requestMatchers(
                     "/api/auth/**",
                     "/api/proyectos/**",
